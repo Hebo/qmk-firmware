@@ -301,6 +301,8 @@ const uint8_t flow_rainbow_color_tab[FLOW_COLOR_TAB_LEN][3] =
     {255,   8,      8,  },
 };
 
+// Color Palette
+// https://coolors.co/ff0000-ff8000-ffff00-00ff00-00ffff-0000ff-c0c0ff-000000
 const uint8_t side_color_lib[9][3] =
 {
     {0xff, 0x00, 0x00},

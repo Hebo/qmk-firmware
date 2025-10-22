@@ -4,6 +4,7 @@
 #include "rgb_matrix.h"
 #include "side.h"
 #include "timer.h"
+#include "user_kb.h"
 
 extern const uint8_t side_speed_table[6][5];
 extern const uint8_t side_light_table[6];
@@ -14,6 +15,7 @@ extern const uint8_t flow_rainbow_color_tab[FLOW_COLOR_TAB_LEN][3];
 extern const uint8_t side_color_lib[9][3];
 extern uint8_t       r_temp, g_temp, b_temp;
 extern void          side_rgb_set_color(int index, uint8_t red, uint8_t green, uint8_t blue);
+extern DEV_INFO_STRUCT dev_info;
 
 const uint8_t logo_led_index_tab[LOGO_LINE] = {
     5, 6, 7, 8, 9, 10, 11,
@@ -214,19 +216,16 @@ static void logo_breathe_mode_show(void) {
 }
 
 static void logo_static_mode_show(void) {
-    if (logo_play_point >= SIDE_COLOR_MAX) logo_play_point = 0;
-
-    if (g_config.logo_use_custom_color) {
-        HSV hsv = g_config.logo_custom_color;
-        hsv.v   = rgb_matrix_config.hsv.v;
-        RGB rgb = hsv_to_rgb(hsv);
-        r_temp  = rgb.r;
-        g_temp  = rgb.g;
-        b_temp  = rgb.b;
+    if (dev_info.sys_sw_state == SYS_SW_MAC) {
+        // Light Blue
+        r_temp = side_color_lib[6][0] >> 2;
+        g_temp = side_color_lib[6][1] >> 2;
+        b_temp = side_color_lib[6][2] >> 2;
     } else {
-        r_temp = side_color_lib[g_config.logo_color][0] >> 2;
-        g_temp = side_color_lib[g_config.logo_color][1] >> 2;
-        b_temp = side_color_lib[g_config.logo_color][2] >> 2;
+        // Orange
+        r_temp = side_color_lib[1][0] >> 2;
+        g_temp = side_color_lib[1][1] >> 2;
+        b_temp = side_color_lib[1][2] >> 2;
     }
 
     logo_count_rgb_light(side_light_table[g_config.logo_brightness]);
